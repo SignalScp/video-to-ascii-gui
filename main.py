@@ -103,7 +103,9 @@ class VideoToASCII:
         ascii_frame = ""
         for row in gray:
             for pixel in row:
-                ascii_frame += self.ascii_chars[pixel * len(self.ascii_chars) // 256]
+                # Fixed: use min to prevent index out of bounds
+                index = min(pixel * len(self.ascii_chars) // 256, len(self.ascii_chars) - 1)
+                ascii_frame += self.ascii_chars[index]
             ascii_frame += "\n"
         
         return ascii_frame
@@ -121,7 +123,9 @@ class VideoToASCII:
         ascii_frame = []
         for y, row in enumerate(gray):
             for x, pixel in enumerate(row):
-                char = self.ascii_chars[pixel * len(self.ascii_chars) // 256]
+                # Fixed: use min to prevent index out of bounds
+                index = min(pixel * len(self.ascii_chars) // 256, len(self.ascii_chars) - 1)
+                char = self.ascii_chars[index]
                 b, g, r = resized[y][x]
                 color = f"#{r:02x}{g:02x}{b:02x}"
                 ascii_frame.append((char, color))
